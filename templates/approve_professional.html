@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block title %}Approve Professional Status{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-success">Approve Professional Status</h1>
+    <hr>
+
+    <!-- Displaying the professional details -->
+    <h4>ID of Professional: {{ professional.professional_id }}</h4>
+    <p><strong>Full Name:</strong> {{ professional.name }}</p>
+    <p><strong>Email Address:</strong> {{ professional.email }}</p>
+    <p><strong>Experience:</strong> {{ professional.experience_years }} years</p>
+    <p><strong>Rating:</strong> {{ professional.average_rating }} out of 5</p>
+    <p><strong>Contact Address:</strong> {{ professional.address }}</p>
+    <p><strong>Availability Status:</strong> {{ professional.available }}</p>
+
+    <!-- Form to approve or reject the professional -->
+    <form action="{{ url_for('handle_professional_approval', professional_id=professional.professional_id) }}" method="POST">
+        <div class="form-group mt-3">
+            <label for="approval_status">Set Approval Status</label>
+            <select class="form-control" id="approval_status" name="approval_status" required>
+                <option value="approved" {% if professional.available %}selected{% endif %}>Approve</option>
+                
+            </select>
+        </div>
+
+        <!-- Section for admin comments -->
+        <div class="form-group mt-3">
+            <label for="comments">Admin's Feedback (Optional)</label>
+            <textarea class="form-control" id="comments" name="comments" rows="4" placeholder="Provide feedback or remarks here">{{ professional.bio }}</textarea>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="form-group mt-4">
+            <button type="submit" class="btn btn-primary btn-lg">Confirm Status</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-lg ml-3">Go Back to Dashboard</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

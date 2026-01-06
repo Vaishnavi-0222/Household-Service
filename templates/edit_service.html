@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block title %}Service Edit Page{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-primary">Modify Service</h1>
+    <hr>
+    
+    <form action="{{ url_for('handle_service_update', service_id=service.service_id) }}" method="POST">
+        <!-- Input for Service Title -->
+        <div class="form-group">
+            <label for="service_title">Service Name</label>
+            <input type="text" class="form-control" id="service_title" name="title" value="{{ service.title }}" required>
+        </div>
+
+        <!-- Textarea for Service Description -->
+        <div class="form-group mt-3">
+            <label for="service_description">Service Details</label>
+            <textarea class="form-control" id="service_description" name="description" rows="4" required>{{ service.description }}</textarea>
+        </div>
+
+        
+
+        <!-- Input for Service Price -->
+        <div class="form-group mt-3">
+            <label for="service_price">Price (USD)</label>
+            <input type="number" class="form-control" id="service_price" name="price" value="{{ service.price }}" required>
+        </div>
+        <!-- Submit Button -->
+        <div class="form-group mt-4">
+            <button type="submit" class="btn btn-success btn-lg">Save Changes</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-lg ml-3">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

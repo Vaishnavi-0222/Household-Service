@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+
+{% block page_title %} Home {% endblock %}
+
+{% block main_content %}
+    {% if session['user'] %}
+        {% if 'admin' in session['role'] %}
+            {% include 'admin_dashboard.html' %}
+        {% elif 'professional' in session['role'] %}
+            {% include 'professional_home.html' %}
+        {% else %}
+            <!-- Code for customer home page -->
+            <div class="container mt-4">
+                <h2>Welcome, {{ session['user'] }}!</h2>
+                <p>Explore our services and manage your account here.</p>
+                <!-- Additional customer-specific content can go here -->
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="container mt-5">
+            <h1 class="text-center">Welcome to Our Household Services</h1>
+            <p>Please sign in to explore available services and book appointments.</p>
+        </div>
+    {% endif %}
+{% endblock %}

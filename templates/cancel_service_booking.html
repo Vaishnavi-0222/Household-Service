@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block title %}Cancel Booking Confirmation{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h3>Do you want to proceed with canceling this booking?</h3>
+    <p><strong>Service Name:</strong> {{ booking.service.title }}</p>
+    <p><strong>Scheduled Date:</strong> {{ booking.service_date }}</p>
+    
+    <form action="{{ url_for('cancel_booking', service_id=booking.service_id) }}" method="POST">
+        <button type="submit" class="btn btn-danger">Yes, Cancel Booking</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Return to Dashboard</a>
+    </form>
+</div>
+{% endblock %}

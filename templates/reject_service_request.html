@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}Reject Add Service Request{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-danger">Reject Add Service Request</h1>
+    <hr>
+
+    <!-- Displaying service details -->
+    <h4>ID of Service: {{ service.service_id }}</h4>
+    <p><strong>Service Name:</strong> {{ service.title}}</p>
+    <p><strong>Price:</strong> {{ service.price }}</p>
+    <p><strong>Professional_id:</strong> {{ service.professional_id }}</p>
+    <p><strong>Category name:</strong> {{service.category_name}}</p>
+    
+    <!-- Form to approve or reject the add service request by professional -->
+    <form action="{{ url_for('handle_service_rejection', service_id=service.service_id) }}" method="POST">
+        <!-- Action buttons -->
+        <div class="form-group mt-4">
+            <button type="submit" class="btn btn-warning">Reject</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-lg ml-3">Go Back to Dashboard</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

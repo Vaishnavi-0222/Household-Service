@@ -1,0 +1,61 @@
+{% extends 'layout.html' %}
+
+{% block title %}Sign Up - Household Services{% endblock %}
+
+{% block content %}
+    <div class="container row justify-content-center mt-4">
+        <div class="col-md-6">
+            <h2 class="text-center">Register as Professional</h2>
+            <form action="{{ url_for('register_professional')}}" method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" name="username" placeholder="Your Username">
+                </div>
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="name" name="name" placeholder="Your Name">
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="password" class="form-label">Choose Password</label>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Password">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="cpassword" class="form-label">Re-enter Password</label>
+                        <input type="password" class="form-control" id="cpassword" name="cpassword" placeholder="Confirm Password">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com">
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="pin-code" class="form-label">Enter Pincode</label>
+                        <input type="pincode" class="form-control" id="pincode" name="pincode" placeholder="pincode">
+                        
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="address" class="form-label">Enter Address</label>
+                        <input type="address" class="form-control" id="address" name="address" placeholder="Address">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="service-name" class="form-label">Enter service name</label>
+                        <input type="service-name" class="form-control" id="service-name" name="service-name" placeholder="service-name">
+                        
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="experience_years" class="form-label">Enter Experience(in years)</label>
+                        <input type="experience_years" class="form-control" id="experience_years" name="experience_years" placeholder="Experience(in years)">
+                    </div>
+                </div>
+                <div class="text-center mb-3">
+                    <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+                </div>
+                <p class="text-center">Already registered? <a href="{{ url_for('login')}}">Log In</a></p>
+            </form>
+        </div>
+    </div>
+{% endblock %}

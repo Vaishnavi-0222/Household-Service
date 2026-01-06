@@ -1,0 +1,155 @@
+{% extends "layout.html" %}
+
+{% block title %}Professional Dashboard - Household Service App{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-primary">Welcome, {{ professional.name }} to that Professional Dashboard!</h2>
+    <p class="lead">Manage your service requests and view your active and closed services here.</p>
+    <hr>
+    <p class="text-center"><a href="{{ url_for('profile') }}">Update Your Profile</a></p>
+    <div class="mt-5">
+        <h3>Category Management</h3>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for category in categories %}
+                <tr>
+                    <td>{{ category.category_id }}</td>
+                    <td>{{ category.category_name }}</td>
+                    <td>
+                        <a href="{{ url_for('add_service',category_name=category.category_name)}}" class="btn btn-sm btn-success">+ Add New Service</a>
+
+                        
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+    </div>
+
+    <!-- Pending Service Requests Section -->
+    <section class="pending-requests mt-5">
+        <h3>Pending Service Requests</h3>
+        {% if pending_requests %}
+            <table class="table table-bordered">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Service Name</th>
+                        <th>Customer</th>
+                        <th>Requested Date</th>
+                        <th>Location</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for request in pending_requests %}
+                    <tr>
+                        <td>{{ request.service.title if request.service else 'N/A' }}</td>
+                        <td>{{ request.customer_name if request.customer_name else 'N/A' }}</td>
+                        <td>{{ request.service_date.strftime('%Y-%m-%d') if request.service_date else 'N/A' }}</td>
+                        <td>{{ request.location if request.location else 'N/A' }}</td>
+                        <td>
+                            <form action="{{ url_for('accept_booking', request_id=request.booking_id) }}" method="POST" class="d-inline">
+                                <input type="hidden" name="action" value="accept">
+                                <button type="submit" class="btn btn-success btn-sm">Accept</button>
+                            </form>
+                            <form action="{{ url_for('reject_booking', request_id=request.booking_id) }}" method="POST" class="d-inline">
+                                <input type="hidden" name="action" value="reject">
+                                <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No pending requests at the moment.</p>
+        {% endif %}
+    </section>
+<!-- Active Services Section -->
+    <!-- Active Services Section -->
+<section class="active-services mt-5">
+    <h3>Active Services</h3>
+    {% if active_services %}
+        <table class="table table-bordered">
+            <thead class="thead-light">
+                <tr>
+                    <th>Service Name</th>
+                    <th>Customer</th>
+                    <th>Scheduled Date</th>
+                    <th>Location</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for service in active_services %}
+                <tr>
+                    <td>{{ service.service.title if service.service else 'N/A' }}</td>
+                    <td>{{ service.customer_name if service.customer_name else 'N/A' }}</td>
+                    <td>{{ service.service_date.strftime('%Y-%m-%d') if service.service_date else 'N/A' }}</td>
+                    <td>{{ service.location if service.location else 'N/A' }}</td>
+                    <td>
+                        <!-- Check if the service is not canceled -->
+                        {% if service.status != "Closed" %}
+                            <!-- Close Service Button -->
+                            <form action="{{ url_for('close_service', booking_id=service.booking_id) }}" method="POST" class="d-inline">
+                                <button type="submit" class="btn btn-success btn-sm">Mark Completed</button>
+                            </form>
+                        {% else %}
+                            <span class="badge badge-danger">Cancelled</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No active services at the moment.</p>
+    {% endif %}
+</section>
+
+    
+
+    <!-- Closed Services Section -->
+    <section class="closed-services mt-5 mb-5">
+        <h3>Closed Services</h3>
+        {% if closed_services %}
+            <table class="table table-bordered">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Service Name</th>
+                        <th>Customer</th>
+                        
+                        <th>Location</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for service in closed_services %}
+                    <tr>
+                        
+                        
+                        <td>{{ service.service.title if service.service else 'N/A' }}</td>
+                        <td>{{ service.customer_name }}</td>
+
+                        <td>{{ service.location }}</td>
+                        <td>{{ service.status }}</td>
+                        
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No closed services at the moment.</p>
+        {% endif %}
+    </section>
+    
+</div>
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends "layout.html" %}
+
+{% block title %}Admin Control Center{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-primary">Admin Dashboard</h1>
+    <hr>
+
+    <!-- Services Overview Section -->
+    <div class="mt-5">
+        <h3>Service Management</h3>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for service in services %}
+                <tr>
+                    <td>{{ service.service_id }}</td>
+                    <td>{{ service.title }}</td>
+                    <td>{{ service.price }}</td>
+                    <td>
+                        <a href="{{ url_for('reject_service_form',service_id=service.service_id)}}" class="btn btn-sm btn-warning">+ Reject add service request</a>
+                        <a href="{{ url_for('accept_service_form',service_id=service.service_id)}}" class="btn btn-sm btn-success">+ Accept add service request</a>
+                        <a href="{{ url_for('show_edit_service_form', service_id=service.service_id) }}" class="btn btn-sm btn-warning">Edit</a>
+                
+                
+                        <a href="{{ url_for('remove_service', service_id=service.service_id) }}" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{{ url_for('add_category') }}" class="btn btn-success">+ Add New Category</a>
+    </div>
+
+    <!-- Professional Management Section -->
+    <div class="mt-5">
+        <h3>Professional Listing</h3>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Experience (Years)</th>
+                    <th>Location</th>
+                    <th>Options</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for professional in professionals %}
+                <tr>
+                    <td>{{ professional.professional_id }}</td>
+                    <td>{{ professional.name }}</td>
+                    <td>{{ professional.experience_years }}</td>
+                    <td>{{ professional.address }}</td>
+                    <td>
+
+                        <a href="{{ url_for('show_professional_approval', professional_id=professional.professional_id) }}" class="btn btn-sm btn-success">Approve</a>
+                        <a href="{{ url_for('show_professional_rejection', professional_id=professional.professional_id) }}" class="btn btn-sm btn-warning">Reject</a>
+                        <a href="{{ url_for('remove_professional', professional_id=professional.professional_id) }}" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <!-- Block the users (customers and professionals) based on Fraudulent -->
+<div class="mt-5">
+    <h3>Users</h3>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>User ID</th>
+                <th>User Name</th>
+                <th>Role ID</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+                {% if user.name != 'admin' %}
+                <tr>
+                    <td>{{ user.user_id }}</td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.role_id }}</td>
+                    <td>
+                        {% if user.is_blocked %}
+                            <form action="{{ url_for('unblock_user', user_id=user.user_id) }}" method="POST" style="display:inline;">
+                                <button class="btn btn-sm btn-success">Unblock</button>
+                            </form>
+                        {% else %}
+                            <form action="{{ url_for('block_user', user_id=user.user_id) }}" method="POST" style="display:inline;">
+                                <button class="btn btn-sm btn-danger">Block</button>
+                            </form>
+                        {% endif %}
+
+                    </td>
+                    
+                </tr>
+                {% endif %}
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+    <div class="mt-5">
+        <h3>Category Management</h3>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for category in categories %}
+                <tr>
+                    <td>{{ category.category_id }}</td>
+                    <td>{{ category.category_name }}</td>
+                    <td>
+                        
+                        <a href="{{ url_for('remove_category',category_id=category.category_id)}}" class="btn btn-sm btn-danger">Delete category</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+    </div>
+
+
+    <!-- Service Request Section -->
+    <div class="mt-5">
+        <h3>Service Requests by Customers</h3>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Assigned Professional</th>
+                    <th>Date of Request</th>
+                    <th>Current Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for request in service_requests %}
+                <tr>
+                    <td>{{ request.booking_id }}</td>
+                    <td>{{ request.professional.name if request.professional else 'Unassigned' }}</td>
+                    <td>{{ request.created_at }}</td>
+                    <td>{{ request.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

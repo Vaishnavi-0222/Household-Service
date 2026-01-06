@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+
+{% block title %}Admin Control Panel{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-info">Welcome to Admin Dashboard!</h2>
+
+    <!-- Search Form -->
+    <div class="mt-4">
+        <h3 class="text-warning">Record Search</h3>
+        
+        <form class="row g-3 mt-3" action="{{ url_for('execute_search') }}" method="POST">
+            <div class="col-md-4">
+                <label for="searchCategory" class="form-label">Select Category:</label>
+                <select class="form-select" name="search_type" id="searchCategory" required>
+                    
+                    <option value="professional">Professionals</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="searchInput" class="form-label">Search Term:</label>
+                <input type="text" class="form-control" id="searchInput" name="search_text" placeholder="E.g., 'John Doe'" required>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-success w-100">Submit</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Results Section -->
+    <div class="mt-5">
+        {% if search_type == 'professional' and results %}
+        <h4>Professional Listings</h4>
+        <table class="table table-striped table-hover mt-3">
+            <thead>
+                <tr>
+                    <th>Professional ID</th>
+                    <th>Full Name</th>
+                    <th>Location</th>
+                    <th>Years of Experience</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for professional in results %}
+                <tr>
+                    <td>{{ professional.professional_id }}</td>
+                    <td>{{ professional.name }}</td>
+                    <td>{{ professional.address }}</td>
+                    <td>{{ professional.experience_years }}</td>
+                    <td>
+                        {% if professional.is_blocked %}
+                            <span class="text-danger">Blocked</span>
+                        {% else %}
+                            <span class="text-success">Active</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if professional.is_blocked %}
+                            <form action="{{ url_for('unblock_professional', professional_id=professional.professional_id) }}" method="POST" style="display:inline;">
+                                <button class="btn btn-sm btn-success">Unblock</button>
+                            </form>
+                        {% else %}
+                            <form action="{{ url_for('block_professional', professional_id=professional.professional_id) }}" method="POST" style="display:inline;">
+                                <button class="btn btn-sm btn-danger">Block</button>
+                            </form>
+                        {% endif %}
+
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% elif search_type and results %}
+        <h4>Search Results</h4>
+        <!-- Render results for other search types -->
+        <p class="text-muted">Search results for {{ search_type.replace('_', ' ').capitalize() }} are displayed here.</p>
+        {% else %}
+        <p class="text-center text-muted">No records found for the search term.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}Delete Category Confirmation{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-danger">Are You Sure You Want to Delete This Category?</h1>
+    <hr>
+    <p class="lead">
+        You're about to permanently remove the category titled <strong>{{ category.category_name }}</strong> (ID: <strong>{{ category.category_id }}</strong>). Please confirm your action.
+    </p>
+    
+    <div class="d-flex justify-content-between">
+        <!-- Confirmation form for deletion -->
+        <form action="{{ url_for('finalize_category_removal', category_id=category.category_id) }}" method="POST">
+            <button type="submit" class="btn btn-danger">
+                Yes, Remove Category
+            </button>
+        </form>
+
+        <!-- Button to return without deletion -->
+        <a href="{{ url_for('dashboard') }}" class="btn btn-light">
+            No, Go Back
+        </a>
+    </div>
+</div>
+{% endblock %}
